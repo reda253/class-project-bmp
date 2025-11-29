@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartographie du Business Management Process</title>
+    <!-- Chargement de Tailwind CSS via CDN pour un déploiement ultra-simple -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Définition de la police pour une meilleure esthétique */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f1f5f9;
+        }
+    </style>
+    <!-- Configuration des icônes Lucide converties en SVG -->
+    <script>
+        // Fonction pour obtenir l'icône SVG de Lucide-React
+        const icons = {
+            Target: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+            TrendingUp: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+            Settings: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.75 1.3a2 2 0 0 0 .25 2.5l.3.26a2 2 0 0 1 .73 1.25v.84a2 2 0 0 1-.73 1.25l-.3.26a2 2 0 0 0-.25 2.5l.75 1.3a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.75-1.3a2 2 0 0 0-.25-2.5l-.3-.26a2 2 0 0 1-.73-1.25v-.84a2 2 0 0 1 .73-1.25l.3-.26a2 2 0 0 0 .25-2.5l-.75-1.3a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+            BarChart3: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',
+            RefreshCw: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw"><path d="M21 12A9 9 0 0 0 6 5.34V3"/><path d="M3 12a9 9 0 0 0 15 6.66V21"/><path d="M9 10 6 7 9 4"/></svg>',
+            BookOpen: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+            AlertCircle: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
+            ChevronDown: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><polyline points="6 9 12 15 18 9"/></svg>',
+            ChevronRight: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><polyline points="9 18 15 12 9 6"/></svg>'
+        };
+
+        const getIcon = (name, classes = "w-6 h-6 text-white") => {
+            const svg = icons[name] || '';
+            return svg.replace(/class="lucide[^"]*"/, `class="${classes}"`);
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl shadow-2xl p-8 mb-8 text-white">
+            <h1 class="text-4xl font-bold mb-3">Business Management Process</h1>
+            <p class="text-xl opacity-90">Gestion du Marketing et des Ventes - Cartographie Complète</p>
+        </div>
+
+        <!-- Présentation -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-blue-500 p-3 rounded-lg" data-icon="Target">
+                    <!-- Icone de la presentation -->
+                    <script>document.currentScript.parentNode.innerHTML += getIcon('Target');</script>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Présentation du Processus</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold text-lg text-gray-700 mb-2">Objectif</h3>
+                    <p class="text-gray-600 bg-blue-50 p-3 rounded-lg">Structurer et optimiser l'ensemble des activités marketing et commerciales pour atteindre les objectifs de croissance et de rentabilité</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg text-gray-700 mb-2">Périmètre</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-purple-50 p-2 rounded text-gray-700 text-sm">• Direction Marketing</div>
+                        <div class="bg-purple-50 p-2 rounded text-gray-700 text-sm">• Direction Commerciale</div>
+                        <div class="bg-purple-50 p-2 rounded text-gray-700 text-sm">• Service Relation Client</div>
+                        <div class="bg-purple-50 p-2 rounded text-gray-700 text-sm">• Équipes Support et Terrain</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg text-gray-700 mb-2">Bénéfices</h3>
+                    <div class="space-y-1">
+                        <div class="text-gray-600 text-sm">✓ Standardisation des processus marketing et ventes</div>
+                        <div class="text-gray-600 text-sm">✓ Amélioration de la performance commerciale</div>
+                        <div class="text-gray-600 text-sm">✓ Meilleure coordination entre départements</div>
+                        <div class="text-gray-600 text-sm">✓ Prise de décision basée sur les données</div>
+                        <div class="text-gray-600 text-sm">✓ Optimisation du retour sur investissement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASES (La logique de dépliage sera gérée par JavaScript) -->
+        
+        <!-- PHASE 1 -->
+        <div id="phase-1" class="bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="togglePhase(1)" class="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="bg-purple-500 p-3 rounded-lg">
+                        <script>document.currentScript.parentNode.innerHTML += getIcon('TrendingUp');</script>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">PHASE 1 : Analyse du Marché</h2>
+                </div>
+                <span id="icon-phase-1" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-6 h-6 text-gray-400');</script></span>
+            </button>
+            
+            <div id="content-phase-1" class="hidden p-6 pt-0 space-y-4">
+                <!-- Section Étude de Marché -->
+                <div id="section-1-0" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('1-0')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Étude de Marché</h3>
+                        <span id="icon-section-1-0" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-1-0" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Recherche Primaire</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Enquêtes clients (questionnaires, sondages)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Interviews avec décideurs et clients potentiels</li>
+                                <li class="text-sm text-gray-600 pl-4">• Groupes de discussion (focus groups)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Observation terrain et analyse comportementale</li>
+                                <li class="text-sm text-gray-600 pl-4">• Tests produits/services</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Recherche Secondaire</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Rapports sectoriels et statistiques officielles</li>
+                                <li class="text-sm text-gray-600 pl-4">• Études de marché existantes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Publications professionnelles et académiques</li>
+                                <li class="text-sm text-gray-600 pl-4">• Données gouvernementales et réglementaires</li>
+                                <li class="text-sm text-gray-600 pl-4">• Analyses de cabinets de conseil</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Analyse des Résultats</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Taille et valeur du marché</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de croissance sectoriel</li>
+                                <li class="text-sm text-gray-600 pl-4">• Tendances et évolutions</li>
+                                <li class="text-sm text-gray-600 pl-4">• Barrières à l'entrée</li>
+                                <li class="text-sm text-gray-600 pl-4">• Niveau de maturité du marché</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Segmentation de la Clientèle -->
+                <div id="section-1-1" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('1-1')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Segmentation de la Clientèle</h3>
+                        <span id="icon-section-1-1" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-1-1" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">B2C (Business to Consumer)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Démographiques : âge, sexe, revenus, profession</li>
+                                <li class="text-sm text-gray-600 pl-4">• Géographiques : région, ville, quartier</li>
+                                <li class="text-sm text-gray-600 pl-4">• Psychographiques : style de vie, valeurs, personnalité</li>
+                                <li class="text-sm text-gray-600 pl-4">• Comportementaux : fréquence d'achat, fidélité, usage</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">B2B (Business to Business)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Secteur d'activité et industrie</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taille de l'entreprise (CA, effectifs)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Localisation géographique</li>
+                                <li class="text-sm text-gray-600 pl-4">• Cycle d'achat et processus décisionnel</li>
+                                <li class="text-sm text-gray-600 pl-4">• Besoins et problématiques spécifiques</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Définition des Segments</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Caractéristiques principales</li>
+                                <li class="text-sm text-gray-600 pl-4">• Besoins et attentes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Budget disponible</li>
+                                <li class="text-sm text-gray-600 pl-4">• Cycle de décision</li>
+                                <li class="text-sm text-gray-600 pl-4">• Canaux de communication privilégiés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Analyse Concurrentielle -->
+                <div id="section-1-2" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('1-2')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Analyse Concurrentielle</h3>
+                        <span id="icon-section-1-2" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-1-2" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Identification des Concurrents</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Concurrents directs (même offre, même cible)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Concurrents indirects (offre alternative)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Concurrents potentiels (nouveaux entrants)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Produits de substitution</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Matrice Concurrentielle</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Part de marché</li>
+                                <li class="text-sm text-gray-600 pl-4">• Forces et avantages compétitifs</li>
+                                <li class="text-sm text-gray-600 pl-4">• Faiblesses et vulnérabilités</li>
+                                <li class="text-sm text-gray-600 pl-4">• Stratégie marketing et commerciale</li>
+                                <li class="text-sm text-gray-600 pl-4">• Positionnement prix</li>
+                                <li class="text-sm text-gray-600 pl-4">• Canaux de distribution</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Analyse SWOT -->
+                <div id="section-1-3" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('1-3')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Analyse SWOT</h3>
+                        <span id="icon-section-1-3" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-1-3" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">FORCES (Strengths)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Ressources internes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Compétences distinctives</li>
+                                <li class="text-sm text-gray-600 pl-4">• Avantages compétitifs</li>
+                                <li class="text-sm text-gray-600 pl-4">• Actifs stratégiques</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">FAIBLESSES (Weaknesses)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Limitations internes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Manque de ressources</li>
+                                <li class="text-sm text-gray-600 pl-4">• Désavantages concurrentiels</li>
+                                <li class="text-sm text-gray-600 pl-4">• Points d'amélioration</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">OPPORTUNITÉS (Opportunities)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Tendances favorables du marché</li>
+                                <li class="text-sm text-gray-600 pl-4">• Évolutions réglementaires positives</li>
+                                <li class="text-sm text-gray-600 pl-4">• Nouveaux segments accessibles</li>
+                                <li class="text-sm text-gray-600 pl-4">• Technologies émergentes</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">MENACES (Threats)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Concurrence accrue</li>
+                                <li class="text-sm text-gray-600 pl-4">• Évolutions défavorables du marché</li>
+                                <li class="text-sm text-gray-600 pl-4">• Risques économiques ou politiques</li>
+                                <li class="text-sm text-gray-600 pl-4">• Changements technologiques disruptifs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div id="phase-2" class="bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="togglePhase(2)" class="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="bg-green-500 p-3 rounded-lg">
+                        <script>document.currentScript.parentNode.innerHTML += getIcon('Target');</script>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">PHASE 2 : Planification Stratégique</h2>
+                </div>
+                <span id="icon-phase-2" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-6 h-6 text-gray-400');</script></span>
+            </button>
+            
+            <div id="content-phase-2" class="hidden p-6 pt-0 space-y-4">
+                <!-- Section Définition des Objectifs (SMART) -->
+                <div id="section-2-0" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('2-0')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Définition des Objectifs (Méthode SMART)</h3>
+                        <span id="icon-section-2-0" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-2-0" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Principes SMART</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Spécifique : clairement défini</li>
+                                <li class="text-sm text-gray-600 pl-4">• Mesurable : quantifiable</li>
+                                <li class="text-sm text-gray-600 pl-4">• Atteignable : réaliste</li>
+                                <li class="text-sm text-gray-600 pl-4">• Relevant : aligné avec la stratégie</li>
+                                <li class="text-sm text-gray-600 pl-4">• Temporel : délai précis</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Objectifs Marketing</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Notoriété de marque</li>
+                                <li class="text-sm text-gray-600 pl-4">• Génération de leads</li>
+                                <li class="text-sm text-gray-600 pl-4">• Trafic digital</li>
+                                <li class="text-sm text-gray-600 pl-4">• Engagement communautaire</li>
+                                <li class="text-sm text-gray-600 pl-4">• Image de marque</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Objectifs Commerciaux</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Chiffre d'affaires</li>
+                                <li class="text-sm text-gray-600 pl-4">• Nombre de nouveaux clients</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de conversion</li>
+                                <li class="text-sm text-gray-600 pl-4">• Panier moyen</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de fidélisation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Stratégie Marketing Mix (7P) -->
+                <div id="section-2-1" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('2-1')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Stratégie Marketing Mix (7P)</h3>
+                        <span id="icon-section-2-1" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-2-1" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">1. PRODUIT/SERVICE</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Caractéristiques et fonctionnalités</li>
+                                <li class="text-sm text-gray-600 pl-4">• Qualité et performance</li>
+                                <li class="text-sm text-gray-600 pl-4">• Design et packaging</li>
+                                <li class="text-sm text-gray-600 pl-4">• Marque et identité</li>
+                                <li class="text-sm text-gray-600 pl-4">• Services associés</li>
+                                <li class="text-sm text-gray-600 pl-4">• Garanties et SAV</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">2. PRIX</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Stratégies : Écrémage, Pénétration, Alignement, Valeur perçue, Prix psychologique</li>
+                                <li class="text-sm text-gray-600 pl-4">• Tactiques : Remises et promotions, Prix dégressifs, Bundles, Conditions de paiement</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">3. PLACE (Distribution)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Vente directe (équipe commerciale)</li>
+                                <li class="text-sm text-gray-600 pl-4">• E-commerce (site web, marketplaces)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Réseau de distributeurs/revendeurs</li>
+                                <li class="text-sm text-gray-600 pl-4">• Points de vente physiques</li>
+                                <li class="text-sm text-gray-600 pl-4">• Agents commerciaux</li>
+                                <li class="text-sm text-gray-600 pl-4">• Couverture : Intensive, Sélective, Exclusive</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">4. PROMOTION (Communication)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Digital : SEO, SEA, Réseaux sociaux, Email marketing, Content marketing, Marketing d'influence</li>
+                                <li class="text-sm text-gray-600 pl-4">• Traditionnel : Publicité (TV, radio, presse), Relations publiques, Salons et événements, Marketing direct, Sponsoring</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">5. PERSONNES (Personnel)</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Structure organisationnelle</li>
+                                <li class="text-sm text-gray-600 pl-4">• Recrutement et compétences</li>
+                                <li class="text-sm text-gray-600 pl-4">• Formation et développement</li>
+                                <li class="text-sm text-gray-600 pl-4">• Culture d'entreprise</li>
+                                <li class="text-sm text-gray-600 pl-4">• Motivation et rémunération</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">6. PROCESSUS</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Parcours client optimisé</li>
+                                <li class="text-sm text-gray-600 pl-4">• Procédures standardisées</li>
+                                <li class="text-sm text-gray-600 pl-4">• Automatisation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Gestion de la qualité</li>
+                                <li class="text-sm text-gray-600 pl-4">• Amélioration continue</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">7. PREUVE PHYSIQUE</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Environnement physique</li>
+                                <li class="text-sm text-gray-600 pl-4">• Supports de communication</li>
+                                <li class="text-sm text-gray-600 pl-4">• Identité visuelle</li>
+                                <li class="text-sm text-gray-600 pl-4">• Témoignages et références</li>
+                                <li class="text-sm text-gray-600 pl-4">• Certifications et labels</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Budget Marketing & Commercial -->
+                <div id="section-2-2" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('2-2')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Budget Marketing & Commercial</h3>
+                        <span id="icon-section-2-2" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-2-2" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Structure du Budget</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Salaires et charges sociales</li>
+                                <li class="text-sm text-gray-600 pl-4">• Campagnes publicitaires</li>
+                                <li class="text-sm text-gray-600 pl-4">• Outils et technologies</li>
+                                <li class="text-sm text-gray-600 pl-4">• Événements et salons</li>
+                                <li class="text-sm text-gray-600 pl-4">• Créations et contenus</li>
+                                <li class="text-sm text-gray-600 pl-4">• Études et recherches</li>
+                                <li class="text-sm text-gray-600 pl-4">• Réserve pour imprévus</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Allocation Budgétaire</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Priorités stratégiques</li>
+                                <li class="text-sm text-gray-600 pl-4">• ROI attendu par canal</li>
+                                <li class="text-sm text-gray-600 pl-4">• Phases du cycle de vie produit</li>
+                                <li class="text-sm text-gray-600 pl-4">• Saisonnalité et timing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div id="phase-3" class="bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="togglePhase(3)" class="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="bg-orange-500 p-3 rounded-lg">
+                        <script>document.currentScript.parentNode.innerHTML += getIcon('Settings');</script>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">PHASE 3 : Mise en Œuvre</h2>
+                </div>
+                <span id="icon-phase-3" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-6 h-6 text-gray-400');</script></span>
+            </button>
+            
+            <div id="content-phase-3" class="hidden p-6 pt-0 space-y-4">
+                <!-- Section Campagnes Marketing -->
+                <div id="section-3-0" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('3-0')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Campagnes Marketing</h3>
+                        <span id="icon-section-3-0" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-3-0" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Planification de Campagne</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Objectifs spécifiques</li>
+                                <li class="text-sm text-gray-600 pl-4">• Public cible</li>
+                                <li class="text-sm text-gray-600 pl-4">• Message clé et proposition de valeur</li>
+                                <li class="text-sm text-gray-600 pl-4">• Canaux de diffusion</li>
+                                <li class="text-sm text-gray-600 pl-4">• Budget alloué</li>
+                                <li class="text-sm text-gray-600 pl-4">• Calendrier d'exécution</li>
+                                <li class="text-sm text-gray-600 pl-4">• KPIs de mesure</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Types de Campagnes</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Lancement de produit</li>
+                                <li class="text-sm text-gray-600 pl-4">• Génération de leads</li>
+                                <li class="text-sm text-gray-600 pl-4">• Notoriété de marque</li>
+                                <li class="text-sm text-gray-600 pl-4">• Fidélisation client</li>
+                                <li class="text-sm text-gray-600 pl-4">• Promotionnelles/saisonnières</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Processus Commercial (6 Étapes) -->
+                <div id="section-3-1" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('3-1')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Processus Commercial (6 Étapes)</h3>
+                        <span id="icon-section-3-1" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-3-1" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Étape 1 : Prospection</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Identification des prospects</li>
+                                <li class="text-sm text-gray-600 pl-4">• Sources de prospects</li>
+                                <li class="text-sm text-gray-600 pl-4">• Outils de prospection</li>
+                                <li class="text-sm text-gray-600 pl-4">• Volume d'activité</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Étape 2 : Qualification</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Critères de qualification (BANT, MEDDIC)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Scoring des leads</li>
+                                <li class="text-sm text-gray-600 pl-4">• Priorisation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de qualification attendu</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Étape 3 : Présentation/Démonstration</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Découverte des besoins</li>
+                                <li class="text-sm text-gray-600 pl-4">• Proposition de valeur</li>
+                                <li class="text-sm text-gray-600 pl-4">• Argumentation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Gestion des objections</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Étape 4 : Négociation</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Conditions commerciales</li>
+                                <li class="text-sm text-gray-600 pl-4">• Ajustements de l'offre</li>
+                                <li class="text-sm text-gray-600 pl-4">• Clauses contractuelles</li>
+                                <li class="text-sm text-gray-600 pl-4">• Marge de manœuvre</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Étape 5 : Conclusion</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Signature du contrat</li>
+                                <li class="text-sm text-gray-600 pl-4">• Modalités de paiement</li>
+                                <li class="text-sm text-gray-600 pl-4">• Transition vers la livraison</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de conversion cible</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Étape 6 : Suivi Post-Vente</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Onboarding client</li>
+                                <li class="text-sm text-gray-600 pl-4">• Support et accompagnement</li>
+                                <li class="text-sm text-gray-600 pl-4">• Opportunités d'upsell/cross-sell</li>
+                                <li class="text-sm text-gray-600 pl-4">• Demande de recommandations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Organisation Commerciale -->
+                <div id="section-3-2" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('3-2')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Organisation Commerciale</h3>
+                        <span id="icon-section-3-2" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-3-2" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Structure de l'Équipe</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Direction commerciale</li>
+                                <li class="text-sm text-gray-600 pl-4">• Managers régionaux</li>
+                                <li class="text-sm text-gray-600 pl-4">• Commerciaux terrain</li>
+                                <li class="text-sm text-gray-600 pl-4">• Télévendeurs/inside sales</li>
+                                <li class="text-sm text-gray-600 pl-4">• Support commercial</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Définition des Rôles</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Responsabilités de chacun</li>
+                                <li class="text-sm text-gray-600 pl-4">• Territoires/portefeuilles</li>
+                                <li class="text-sm text-gray-600 pl-4">• Objectifs individuels</li>
+                                <li class="text-sm text-gray-600 pl-4">• Processus de reporting</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Système de Rémunération</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Salaire fixe</li>
+                                <li class="text-sm text-gray-600 pl-4">• Variable sur objectifs</li>
+                                <li class="text-sm text-gray-600 pl-4">• Commissions</li>
+                                <li class="text-sm text-gray-600 pl-4">• Primes et bonus</li>
+                                <li class="text-sm text-gray-600 pl-4">• Avantages</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Gestion de la Relation Client (CRM) -->
+                <div id="section-3-3" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('3-3')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Gestion de la Relation Client (CRM)</h3>
+                        <span id="icon-section-3-3" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-3-3" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Système CRM</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Choix de la plateforme</li>
+                                <li class="text-sm text-gray-600 pl-4">• Intégrations nécessaires</li>
+                                <li class="text-sm text-gray-600 pl-4">• Automatisations</li>
+                                <li class="text-sm text-gray-600 pl-4">• Formation des équipes</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Base de Données</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Collecte d'informations</li>
+                                <li class="text-sm text-gray-600 pl-4">• Segmentation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Enrichissement</li>
+                                <li class="text-sm text-gray-600 pl-4">• Conformité RGPD/données personnelles</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Programme de Fidélisation</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Niveaux de service</li>
+                                <li class="text-sm text-gray-600 pl-4">• Avantages clients</li>
+                                <li class="text-sm text-gray-600 pl-4">• Communication personnalisée</li>
+                                <li class="text-sm text-gray-600 pl-4">• Mesure de satisfaction</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 4 -->
+        <div id="phase-4" class="bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="togglePhase(4)" class="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-600 p-3 rounded-lg">
+                        <script>document.currentScript.parentNode.innerHTML += getIcon('BarChart3');</script>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">PHASE 4 : Suivi et Contrôle</h2>
+                </div>
+                <span id="icon-phase-4" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-6 h-6 text-gray-400');</script></span>
+            </button>
+            
+            <div id="content-phase-4" class="hidden p-6 pt-0 space-y-4">
+                <!-- Section Indicateurs de Performance (KPIs) -->
+                <div id="section-4-0" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('4-0')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Indicateurs de Performance (KPIs)</h3>
+                        <span id="icon-section-4-0" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-4-0" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">KPIs Marketing</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Notoriété de marque (%)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Trafic site web (visiteurs/mois)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de conversion site (%)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Coût par lead (MAD/€)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Engagement réseaux sociaux (%)</li>
+                                <li class="text-sm text-gray-600 pl-4">• ROI marketing (ratio)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux d'ouverture emails (%)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">KPIs Commerciaux</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Nombre de leads qualifiés</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de conversion global (%)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Durée du cycle de vente (jours)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Panier moyen (MAD/€)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Chiffre d'affaires par commercial</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de closing (%)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de rétention client (%)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Net Promoter Score (NPS)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Tableaux de Bord -->
+                <div id="section-4-1" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('4-1')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Tableaux de Bord</h3>
+                        <span id="icon-section-4-1" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-4-1" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Dashboard Marketing</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Performance par canal</li>
+                                <li class="text-sm text-gray-600 pl-4">• Coûts d'acquisition</li>
+                                <li class="text-sm text-gray-600 pl-4">• Génération de leads</li>
+                                <li class="text-sm text-gray-600 pl-4">• Engagement audience</li>
+                                <li class="text-sm text-gray-600 pl-4">• Tendances trafic</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Dashboard Commercial</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Pipeline des ventes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Activité commerciale</li>
+                                <li class="text-sm text-gray-600 pl-4">• Taux de conversion par étape</li>
+                                <li class="text-sm text-gray-600 pl-4">• Prévisions (forecast)</li>
+                                <li class="text-sm text-gray-600 pl-4">• Performance individuelle</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Reporting Direction</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Vue consolidée</li>
+                                <li class="text-sm text-gray-600 pl-4">• Analyse des écarts</li>
+                                <li class="text-sm text-gray-600 pl-4">• ROI global</li>
+                                <li class="text-sm text-gray-600 pl-4">• Recommandations stratégiques</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Analyse de Performance -->
+                <div id="section-4-2" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('4-2')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Analyse de Performance</h3>
+                        <span id="icon-section-4-2" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-4-2" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Réunions de Suivi</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Quotidiennes : équipes opérationnelles</li>
+                                <li class="text-sm text-gray-600 pl-4">• Hebdomadaires : managers et équipes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Mensuelles : comité marketing-ventes</li>
+                                <li class="text-sm text-gray-600 pl-4">• Trimestrielles : direction générale</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Outils d'Analyse</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Plateformes analytics</li>
+                                <li class="text-sm text-gray-600 pl-4">• CRM et automation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Business Intelligence</li>
+                                <li class="text-sm text-gray-600 pl-4">• Analyse comportementale</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 5 -->
+        <div id="phase-5" class="bg-white rounded-xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="togglePhase(5)" class="w-full flex items-center justify-between p-6 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="bg-red-500 p-3 rounded-lg">
+                        <script>document.currentScript.parentNode.innerHTML += getIcon('RefreshCw');</script>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">PHASE 5 : Actions Correctives et Optimisation</h2>
+                </div>
+                <span id="icon-phase-5" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-6 h-6 text-gray-400');</script></span>
+            </button>
+            
+            <div id="content-phase-5" class="hidden p-6 pt-0 space-y-4">
+                <!-- Section Détection des Écarts -->
+                <div id="section-5-0" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('5-0')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Détection des Écarts</h3>
+                        <span id="icon-section-5-0" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-5-0" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Seuils d'Alerte</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Écart >10% : analyse approfondie</li>
+                                <li class="text-sm text-gray-600 pl-4">• Écart >20% : action corrective immédiate</li>
+                                <li class="text-sm text-gray-600 pl-4">• Écarts récurrents : révision stratégique</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Méthodes d'Analyse</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Analyse des 5 Pourquoi</li>
+                                <li class="text-sm text-gray-600 pl-4">• Diagramme d'Ishikawa</li>
+                                <li class="text-sm text-gray-600 pl-4">• Analyse de Pareto</li>
+                                <li class="text-sm text-gray-600 pl-4">• Benchmarking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Actions Correctives -->
+                <div id="section-5-1" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('5-1')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Actions Correctives</h3>
+                        <span id="icon-section-5-1" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-5-1" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Génération de leads insuffisante</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Révision stratégie de contenu</li>
+                                <li class="text-sm text-gray-600 pl-4">• Augmentation budget canaux performants</li>
+                                <li class="text-sm text-gray-600 pl-4">• Tests nouveaux canaux</li>
+                                <li class="text-sm text-gray-600 pl-4">• Optimisation SEO/SEA</li>
+                                <li class="text-sm text-gray-600 pl-4">• Partenariats stratégiques</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Faible taux de conversion</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Formation équipes commerciales</li>
+                                <li class="text-sm text-gray-600 pl-4">• Amélioration argumentation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Révision politique tarifaire</li>
+                                <li class="text-sm text-gray-600 pl-4">• Simplification processus d'achat</li>
+                                <li class="text-sm text-gray-600 pl-4">• Offres promotionnelles ciblées</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Mauvaise rétention client</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Enquêtes de satisfaction</li>
+                                <li class="text-sm text-gray-600 pl-4">• Amélioration service client</li>
+                                <li class="text-sm text-gray-600 pl-4">• Programme de fidélisation renforcé</li>
+                                <li class="text-sm text-gray-600 pl-4">• Communication proactive</li>
+                                <li class="text-sm text-gray-600 pl-4">• Création de communauté</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Optimisation Continue -->
+                <div id="section-5-2" class="border-l-4 border-gray-200 pl-4">
+                    <button onclick="toggleSection('5-2')" class="w-full flex items-center justify-between py-2 hover:text-blue-600 transition-colors">
+                        <h3 class="text-xl font-semibold text-gray-700">Optimisation Continue</h3>
+                        <span id="icon-section-5-2" data-icon="ChevronRight"><script>document.currentScript.parentNode.innerHTML += getIcon('ChevronRight', 'w-5 h-5 text-gray-400');</script></span>
+                    </button>
+                    <div id="content-section-5-2" class="hidden mt-3 space-y-3">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Approche Test & Learn</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• 80% budget sur actions éprouvées</li>
+                                <li class="text-sm text-gray-600 pl-4">• 20% sur expérimentations</li>
+                                <li class="text-sm text-gray-600 pl-4">• Mesure systématique des résultats</li>
+                                <li class="text-sm text-gray-600 pl-4">• Scaling des succès</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Innovation</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-4">• Veille concurrentielle régulière</li>
+                                <li class="text-sm text-gray-600 pl-4">• Benchmarking sectoriel</li>
+                                <li class="text-sm text-gray-600 pl-4">• Tests nouvelles technologies</li>
+                                <li class="text-sm text-gray-600 pl-4">• Études tendances consommation</li>
+                                <li class="text-sm text-gray-600 pl-4">• Amélioration produit/service</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Capitalisation -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-indigo-500 p-3 rounded-lg">
+                    <script>document.currentScript.parentNode.innerHTML += getIcon('BookOpen');</script>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Capitalisation et Amélioration</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="border-l-4 border-indigo-200 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Gestion des Connaissances</h3>
+                    <ul class="space-y-1">
+                        <li class="text-sm text-gray-600">• Documentation des processus</li>
+                        <li class="text-sm text-gray-600">• Base de connaissances centralisée</li>
+                        <li class="text-sm text-gray-600">• Études de cas et retours d'expérience</li>
+                        <li class="text-sm text-gray-600">• Meilleures pratiques</li>
+                        <li class="text-sm text-gray-600">• Argumentaires et objections</li>
+                    </ul>
+                </div>
+                <div class="border-l-4 border-indigo-200 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Formation Continue</h3>
+                    <ul class="space-y-1">
+                        <li class="text-sm text-gray-600">• Plan de formation annuel</li>
+                        <li class="text-sm text-gray-600">• Formation produits/services</li>
+                        <li class="text-sm text-gray-600">• Techniques de vente</li>
+                        <li class="text-sm text-gray-600">• Outils digitaux</li>
+                        <li class="text-sm text-gray-600">• Évolutions marché et réglementaires</li>
+                    </ul>
+                </div>
+                <div class="border-l-4 border-indigo-200 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Culture d'Amélioration</h3>
+                    <ul class="space-y-1">
+                        <li class="text-sm text-gray-600">• Feedback régulier</li>
+                        <li class="text-sm text-gray-600">• Réunions retour d'expérience</li>
+                        <li class="text-sm text-gray-600">• Système de suggestions</li>
+                        <li class="text-sm text-gray-600">• Reconnaissance des bonnes pratiques</li>
+                        <li class="text-sm text-gray-600">• Innovation participative</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facteurs Clés de Succès -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-yellow-500 p-3 rounded-lg">
+                    <script>document.currentScript.parentNode.innerHTML += getIcon('AlertCircle');</script>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Facteurs Clés de Succès</h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="border-l-4 border-yellow-200 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Éléments Essentiels</h3>
+                    <div class="space-y-3">
+                        <div class="bg-yellow-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-gray-800 mb-1">1. Alignement Marketing-Ventes</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-2">→ Objectifs communs</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Communication fluide</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Processus intégrés</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-gray-800 mb-1">2. Approche Data-Driven</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-2">→ Décisions basées sur les données</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Analyse continue</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Outils de mesure performants</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-gray-800 mb-1">3. Orientation Client</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-2">→ Expérience client optimale</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Écoute et adaptation</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Personnalisation</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-gray-800 mb-1">4. Agilité</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-2">→ Adaptabilité rapide</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Innovation continue</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Flexibilité organisationnelle</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 rounded-lg p-3">
+                            <h4 class="font-semibold text-gray-800 mb-1">5. Excellence Opérationnelle</h4>
+                            <ul class="space-y-1">
+                                <li class="text-sm text-gray-600 pl-2">→ Processus optimisés</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Qualité constante</li>
+                                <li class="text-sm text-gray-600 pl-2">→ Efficacité maximale</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-l-4 border-yellow-200 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-3">Risques à Éviter</h3>
+                    <ul class="space-y-1">
+                        <li class="text-sm text-gray-600 bg-red-50 p-2 rounded">⚠ Manque d'alignement entre départements</li>
+                        <li class="text-sm text-gray-600 bg-red-50 p-2 rounded">⚠ Absence de suivi des KPIs</li>
+                        <li class="text-sm text-gray-600 bg-red-50 p-2 rounded">⚠ Stratégie non documentée</li>
+                        <li class="text-sm text-gray-600 bg-red-50 p-2 rounded">⚠ Formation insuffisante des équipes</li>
+                        <li class="text-sm text-gray-600 bg-red-50 p-2 rounded">⚠ Résistance au changement</li>
+                        <li class="text-sm text-gray-600 bg-red-50 p-2 rounded">⚠ Sous-estimation de la concurrence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl shadow-lg p-6 text-white">
+            <h2 class="text-2xl font-bold mb-3">Conclusion</h2>
+            <p class="text-gray-200 leading-relaxed mb-3">
+                Le Business Management Process en marketing et ventes est un cadre structuré qui permet aux entreprises d'optimiser leurs performances commerciales.
+            </p>
+            <div class="bg-white/10 rounded-lg p-4">
+                <p class="font-semibold mb-2">Sa mise en œuvre réussie repose sur :</p>
+                <ul class="space-y-1 text-sm">
+                    <li>✓ Une analyse rigoureuse du marché</li>
+                    <li>✓ Une planification stratégique claire</li>
+                    <li>✓ Une exécution disciplinée</li>
+                    <li>✓ Un suivi constant des performances</li>
+                    <li>✓ Une amélioration continue</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logique de pliage/dépliage (Accordion logic)
+        
+        // Liste des phases et sections actives
+        const expandedPhases = {};
+        const expandedSections = {};
+
+        /**
+         * Bascule l'affichage d'une phase (PHASE 1, PHASE 2, etc.)
+         * @param {number} phaseId - L'ID de la phase (1, 2, 3...)
+         */
+        function togglePhase(phaseId) {
+            const content = document.getElementById(`content-phase-${phaseId}`);
+            const iconSpan = document.getElementById(`icon-phase-${phaseId}`);
+
+            if (content.classList.contains('hidden')) {
+                // Déplie
+                content.classList.remove('hidden');
+                iconSpan.innerHTML = getIcon('ChevronDown', 'w-6 h-6 text-gray-400');
+            } else {
+                // Replie
+                content.classList.add('hidden');
+                iconSpan.innerHTML = getIcon('ChevronRight', 'w-6 h-6 text-gray-400');
+            }
+        }
+
+        /**
+         * Bascule l'affichage d'une section à l'intérieur d'une phase
+         * @param {string} sectionId - L'ID de la section ('1-0', '1-1', '2-0'...)
+         */
+        function toggleSection(sectionId) {
+            const content = document.getElementById(`content-section-${sectionId}`);
+            const iconSpan = document.getElementById(`icon-section-${sectionId}`);
+            
+            if (content.classList.contains('hidden')) {
+                // Déplie
+                content.classList.remove('hidden');
+                iconSpan.innerHTML = getIcon('ChevronDown', 'w-5 h-5 text-gray-400');
+            } else {
+                // Replie
+                content.classList.add('hidden');
+                iconSpan.innerHTML = getIcon('ChevronRight', 'w-5 h-5 text-gray-400');
+            }
+        }
+
+        // Le code React des icônes est exécuté en ligne ci-dessus
+    </script>
+</body>
+</html>
